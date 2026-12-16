@@ -5,12 +5,13 @@ import JobList from './JobList'
 import { statusLabels } from './jobLabels'
 import JobImport from './JobImport'
 
-export default function App() {
+// The demo build passes a ready session and jobs; otherwise login is required.
+export default function App({ demo = null }) {
   // Keep the session in memory; reloading the page requires a new login.
-  const [session, setSession] = useState(null)
+  const [session, setSession] = useState(demo?.session ?? null)
 
   // Store the jobs shown in the list.
-  const [jobs, setJobs] = useState([])
+  const [jobs, setJobs] = useState(demo?.jobs ?? [])
 
   // Null means creation mode; a job object means editing mode.
   const [editingJob, setEditingJob] = useState(null)
@@ -359,14 +360,17 @@ export default function App() {
               <span className="user-name">{session.user.username}</span>
             </div>
 
-            <button
-              type="button"
-              className="btn-secondary"
-              onClick={handleLogout}
-              disabled={isBusy}
-            >
-              Kirjaudu ulos
-            </button>
+            {/* The demo has no accounts to return to after logging out. */}
+            {!demo && (
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={handleLogout}
+                disabled={isBusy}
+              >
+                Kirjaudu ulos
+              </button>
+            )}
           </div>
         )}
       </header>

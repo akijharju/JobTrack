@@ -1,0 +1,23 @@
+{
+  "jobs": [
+    {
+      "company": "Harjoitusdata Oy",
+      "title": "Analytics Engineer Trainee",
+      "location": "Tampere",
+      "url": "https://example.com/jobs/analytics-engineer",
+      "status": "interested",
+      "priority": "high",
+      "match_level": "strong",
+      "notes": "SQL, dbt ja Python."
+    },
+    {
+      "company": "Demo Data Oy",
+      "title": "Junior Data Engineer",
+      "url": "https://example.com/jobs/data-engineer"
+    },
+    {
+      "company": "Virheellinen Oy",
+      "title": "Ilmoitus ilman verkko-osoitetta"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 # Build dependencies and output inside Docker.
 node_modules/
 dist/
+dist-demo/
 
 # Keep local environment files outside the build context.
 .env

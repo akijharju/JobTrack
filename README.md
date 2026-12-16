@@ -434,6 +434,21 @@ docker compose down
 
 ---
 
+### Selaindemo ilman palvelinta
+
+Käyttöliittymästä voi kääntää staattisen demon, joka toimii ilman backendiä ja tietokantaa. Se käyttää keksittyjä työpaikkoja ja ohittaa kirjautumisen. Muutokset säilyvät vain selaimen muistissa sivun uudelleenlataukseen asti.
+
+```bash
+cd frontend
+npm ci
+npm run build:demo
+npm run preview:demo
+```
+
+Avaa selaimessa komennon tulostama osoite, jonka polku on `/JobTrack/`. Demo käyttää samoja validointimoduuleja kuin backend (`jobValidation.js` ja `jobImport.js`). Demon koodi on kansiossa `frontend/src/demo/`, eikä se sisälly tavalliseen `npm run build` -käännökseen. GitHub Actions julkaisee demon GitHub Pagesiin, kun `main`-haara päivittyy (`.github/workflows/demo.yml`).
+
+---
+
 ## 12. CI/CD
 
 Tiedosto `.gitlab-ci.yml` määrittelee GitLab-pipelinen, jossa on yksi vaihe (`test`) ja kaksi rinnakkain ajettavaa työtä. Suoritus tarvitsee käytettävissä olevan GitLab Runnerin, jolla on `docker`-tagi.
