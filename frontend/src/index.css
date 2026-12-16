@@ -35,7 +35,8 @@ body {
 }
 
 main {
-  max-width: 1040px;
+  /* Wide enough for every column of the jobs table, including the actions. */
+  max-width: 1200px;
   margin: 0 auto;
   padding: 1.5rem 1rem 3.5rem;
 }
@@ -628,6 +629,14 @@ tr.job-row:last-child td {
   align-items: center;
   justify-content: flex-end;
   gap: 0.3rem;
+}
+
+/* Stack the actions before they are pushed outside the visible table. */
+@media (max-width: 1150px) {
+  .row-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
 }
 
 .empty-state {
